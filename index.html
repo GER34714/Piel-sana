@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Piel Sana | Camuflaje de Estrías & PMU</title>
+  <meta name="description" content="Piel Sana: Camuflaje de estrías sin tinta, Micropigmentación de labios (PMU), tratamientos y cursos. Atención en San Miguel, Buenos Aires. Consultas por WhatsApp." />
+  <meta name="theme-color" content="#0b0b10" />
+
+  <style>
+    :root{
+      --bg:#0b0b10;
+      --panel:#10101a;
+      --panel2:#131324;
+      --txt:#f5f4ff;
+      --muted:#c8c5df;
+      --muted2:#a7a3c6;
+      --line:rgba(255,255,255,.10);
+      --accent:#ff4fd8;
+      --accent2:#ff9bd6;
+      --ok:#46f0c3;
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --radius: 18px;
+      --radius2: 26px;
+      --max: 1120px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:
+      radial-gradient(1000px 600px at 20% -10%, rgba(255,79,216,.22), transparent 55%),
+      radial-gradient(800px 500px at 95% 10%, rgba(70,240,195,.16), transparent 55%),
+      radial-gradient(900px 600px at 40% 110%, rgba(255,155,214,.12), transparent 60%),
+      var(--bg);
+      color:var(--txt);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      line-height:1.35;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px;}
+    /* Topbar */
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      background: rgba(11,11,16,.72);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .topbar-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 0;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px; text-decoration:none;
+      min-width: 220px;
+    }
+    .brand-logo{
+      width:44px; height:44px; border-radius:999px;
+      background:
+        radial-gradient(circle at 35% 30%, rgba(255,255,255,.28), transparent 50%),
+        radial-gradient(circle at 70% 70%, rgba(255,255,255,.10), transparent 45%),
+        linear-gradient(135deg, rgba(255,79,216,.9), rgba(70,240,195,.65));
+      box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 14px 30px rgba(255,79,216,.18);
+      position:relative;
+      overflow:hidden;
+    }
+    .brand-logo:after{
+      content:"";
+      position:absolute; inset:-40%;
+      background: radial-gradient(circle, rgba(255,255,255,.16), transparent 55%);
+      transform: rotate(18deg);
+      opacity:.9;
+    }
+    .brand-text{display:flex; flex-direction:column; gap:2px;}
+    .brand-text b{font-size:14px; letter-spacing:.2px;}
+    .brand-text span{font-size:12px; color:var(--muted2);}
+    .nav{
+      display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end;
+    }
+    .nav a{
+      text-decoration:none; font-size:13px; color:var(--muted);
+      padding:8px 10px; border-radius:999px;
+      border:1px solid transparent;
+      transition: .15s ease;
+    }
+    .nav a:hover{
+      color:var(--txt);
+      border-color:rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+    }
+    .cta{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      background:
+        radial-gradient(110% 140% at 30% 20%, rgba(255,255,255,.16), transparent 55%),
+        linear-gradient(135deg, rgba(255,79,216,.92), rgba(255,155,214,.55));
+      box-shadow: 0 18px 48px rgba(255,79,216,.18), 0 0 0 1px rgba(255,255,255,.10);
+      border:0;
+      font-weight:700;
+      font-size:13px;
+      text-decoration:none;
+      white-space:nowrap;
+      transition: transform .12s ease, filter .12s ease;
+    }
+    .cta:hover{transform: translateY(-1px); filter: brightness(1.05);}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:7px 10px; border-radius:999px;
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+      color:var(--muted);
+      font-size:12px;
+      white-space:nowrap;
+    }
+    .dot{
+      width:8px;height:8px;border-radius:999px;
+      background: var(--ok);
+      box-shadow: 0 0 18px rgba(70,240,195,.6);
+    }
+
+    /* Hero */
+    .hero{padding:28px 0 10px;}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.25fr .95fr;
+      gap:16px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){
+      .hero-grid{grid-template-columns:1fr; }
+      .nav{display:none;}
+      .brand{min-width:auto;}
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(16,16,26,.92), rgba(13,13,20,.92));
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .hero-copy{padding:18px;}
+    .kicker{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+      margin-bottom:10px;
+    }
+    .hero-title{
+      font-size:34px;
+      line-height:1.05;
+      margin:10px 0 10px;
+      letter-spacing:-.4px;
+    }
+    @media (max-width: 520px){
+      .hero-title{font-size:28px;}
+    }
+    .hero-sub{color:var(--muted); font-size:15px; margin:0 0 16px;}
+    .hero-cta{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      margin: 14px 0 10px;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:12px 14px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color:var(--txt);
+      text-decoration:none;
+      font-weight:700;
+      font-size:13px;
+      transition:.15s ease;
+    }
+    .btn:hover{background: rgba(255,255,255,.07); transform: translateY(-1px);}
+    .btn.primary{
+      border:0;
+      background:
+        radial-gradient(120% 140% at 30% 20%, rgba(255,255,255,.18), transparent 55%),
+        linear-gradient(135deg, rgba(255,79,216,.94), rgba(70,240,195,.40));
+      box-shadow: 0 18px 60px rgba(255,79,216,.14), 0 0 0 1px rgba(255,255,255,.10);
+    }
+    .hero-metas{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:10px;
+      margin-top:14px;
+    }
+    @media (max-width: 520px){
+      .hero-metas{grid-template-columns:1fr; }
+    }
+    .meta{
+      padding:10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .meta-title{font-size:12px; color:var(--muted2); margin:0 0 4px;}
+    .meta-text{font-weight:800; font-size:13px; margin:0;}
+    .hero-panel{padding:18px; position:relative;}
+    .panel-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:10px;}
+    .panel-title{margin:0; font-size:16px; letter-spacing:.1px;}
+    .panel-sub{margin:6px 0 0; font-size:13px; color:var(--muted);}
+    .badge{
+      padding:7px 10px;
+      border-radius:999px;
+      font-size:12px;
+      color: rgba(11,11,16,.95);
+      background: linear-gradient(135deg, rgba(70,240,195,.92), rgba(255,155,214,.60));
+      font-weight:900;
+      white-space:nowrap;
+    }
+
+    /* Lead Filter Form */
+    .lead-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:12px;
+    }
+    @media (max-width: 520px){
+      .lead-grid{grid-template-columns:1fr;}
+    }
+    .field label{
+      display:block; font-size:12px; color:var(--muted2); margin:0 0 6px;
+    }
+    input, select, textarea{
+      width:100%;
+      padding:11px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      color:var(--txt);
+      outline:none;
+      font-size:13px;
+    }
+    textarea{min-height:92px; resize:vertical;}
+    input::placeholder, textarea::placeholder{color: rgba(200,197,223,.55);}
+    .note{
+      margin:10px 0 0;
+      font-size:12px; color:var(--muted2);
+      opacity:.95;
+    }
+    .bar{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      margin-top:12px;
+      padding-top:12px;
+      border-top:1px solid rgba(255,255,255,.10);
+    }
+    .bar small{color:var(--muted2);}
+
+    /* Sections */
+    .section{padding:22px 0;}
+    .section-head{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:12px;
+      margin-bottom:12px;
+    }
+    .section h2{margin:0; font-size:18px; letter-spacing:.1px;}
+    .section p.lead{margin:6px 0 0; color:var(--muted); font-size:13px;}
+    .link{
+      font-size:13px; color:var(--muted);
+      text-decoration:none;
+      border-bottom:1px dashed rgba(255,255,255,.22);
+      padding-bottom:2px;
+    }
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+    @media (max-width: 900px){ .grid3{grid-template-columns:1fr;} }
+    .tile{
+      padding:14px;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(19,19,36,.88), rgba(13,13,20,.88));
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow: 0 14px 44px rgba(0,0,0,.35);
+    }
+    .tile h3{margin:0 0 6px; font-size:14px;}
+    .tile p{margin:0; color:var(--muted); font-size:13px;}
+    .list{
+      margin:10px 0 0; padding:0; list-style:none;
+      display:grid; gap:8px;
+    }
+    .list li{
+      display:flex; gap:10px; align-items:flex-start;
+      color:var(--muted); font-size:13px;
+    }
+    .check{
+      width:18px; height:18px; border-radius:6px;
+      background: rgba(70,240,195,.14);
+      border:1px solid rgba(70,240,195,.40);
+      position:relative;
+      flex:0 0 auto;
+      margin-top:1px;
+    }
+    .check:after{
+      content:"";
+      position:absolute; inset:0;
+      margin:auto;
+      width:8px; height:4px;
+      border-left:2px solid rgba(70,240,195,.95);
+      border-bottom:2px solid rgba(70,240,195,.95);
+      transform: rotate(-45deg);
+      top:6px; left:5px;
+    }
+
+    /* Gallery placeholders */
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+    @media (max-width: 900px){ .gallery{grid-template-columns:1fr;} }
+    .ph{
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.10);
+      background:
+        radial-gradient(140% 120% at 30% 20%, rgba(255,79,216,.14), transparent 60%),
+        radial-gradient(120% 120% at 75% 75%, rgba(70,240,195,.10), transparent 55%),
+        rgba(255,255,255,.03);
+      height: 190px;
+      position:relative;
+      overflow:hidden;
+    }
+    .ph:before{
+      content:"Antes / Después (colocar foto real)";
+      position:absolute;
+      left:12px; bottom:12px;
+      font-size:12px;
+      color:rgba(200,197,223,.92);
+      background: rgba(11,11,16,.55);
+      border:1px solid rgba(255,255,255,.12);
+      padding:7px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* FAQ */
+    .faq{
+      display:grid; gap:10px;
+    }
+    details{
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      padding: 10px 12px;
+    }
+    summary{
+      cursor:pointer;
+      list-style:none;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      font-weight:800;
+      font-size:13px;
+    }
+    summary::-webkit-details-marker{display:none;}
+    details p{margin:10px 0 0; color:var(--muted); font-size:13px;}
+
+    /* Footer */
+    footer{
+      border-top:1px solid rgba(255,255,255,.10);
+      padding:18px 0 92px; /* espacio para el botón flotante */
+      color:var(--muted2);
+      font-size:12px;
+    }
+    .foot{
+      display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+    .foot b{color:var(--txt);}
+    .foot a{color:var(--muted);}
+
+    /* Floating WhatsApp (arriba del footer, sin tapar textos) */
+    .wa-float{
+      position:fixed;
+      right:16px;
+      bottom:16px;
+      z-index:60;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      align-items:flex-end;
+    }
+    .wa-chip{
+      display:none;
+      max-width: 260px;
+      border-radius: 16px;
+      padding:10px 12px;
+      background: rgba(11,11,16,.72);
+      border:1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 18px 60px rgba(0,0,0,.55);
+      color:var(--muted);
+      font-size:12px;
+    }
+    @media (min-width: 720px){
+      .wa-chip{display:block;}
+    }
+    .wa-btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:12px 14px;
+      border-radius: 999px;
+      border:0;
+      cursor:pointer;
+      text-decoration:none;
+      font-weight:900;
+      font-size:13px;
+      color: rgba(11,11,16,.95);
+      background: linear-gradient(135deg, rgba(70,240,195,.95), rgba(255,155,214,.62));
+      box-shadow: 0 18px 60px rgba(70,240,195,.16), 0 0 0 1px rgba(255,255,255,.12);
+      transition: transform .12s ease, filter .12s ease;
+    }
+    .wa-btn:hover{transform: translateY(-1px); filter: brightness(1.03);}
+    .wa-icon{
+      width:18px; height:18px; border-radius:6px;
+      background: rgba(11,11,16,.22);
+      border:1px solid rgba(11,11,16,.20);
+      position:relative;
+    }
+    .wa-icon:after{
+      content:"";
+      position:absolute; inset:0;
+      margin:auto;
+      width:8px; height:8px;
+      border-radius:999px;
+      border:2px solid rgba(11,11,16,.70);
+      box-shadow: 0 0 0 2px rgba(11,11,16,.08) inset;
+      opacity:.85;
+    }
+  </style>
+</head><!-- =========================
+     PARTE 2/2 (BODY + JS)
+========================= -->
+<body>
+  <!-- CONFIG -->
+  <script>
+    // Cambiá solo esto si hace falta:
+    // IMPORTANTE: si este número NO tiene WhatsApp, cambiá WA_NUMBER por el que sí lo tenga.
+    // Formato recomendado WhatsApp AR: 549 + código de área (sin 0) + número (sin 15)
+    window.APP = {
+      BRAND: "Piel Sana",
+      TAGLINE: "Camuflaje de Estrías · PMU · Tratamientos y Cursos",
+      CITY: "San Miguel, Buenos Aires",
+      PHONE: "11-2517-9258",
+      WA_NUMBER: "5491125179258"
+    };
+  </script>
+
+  <header class="topbar">
+    <div class="wrap">
+      <div class="topbar-inner">
+        <a class="brand" href="#inicio" aria-label="Inicio">
+          <div class="brand-logo" aria-hidden="true"></div>
+          <div class="brand-text">
+            <b id="brandName">Piel Sana</b>
+            <span id="brandTag">Camuflaje de Estrías · PMU</span>
+          </div>
+        </a>
+
+        <nav class="nav" aria-label="Secciones">
+          <a href="#servicios">Servicios</a>
+          <a href="#resultados">Resultados</a>
+          <a href="#como">Cómo trabajamos</a>
+          <a href="#faq">Preguntas</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+
+        <a class="cta" href="#contacto">Quiero consultar</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio" class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <!-- Left -->
+        <section class="card hero-copy" aria-label="Presentación">
+          <div class="kicker">
+            <span class="pill"><span class="dot"></span> Atención personalizada</span>
+            <span class="pill">San Miguel (BA)</span>
+            <span class="pill">Tratamientos y cursos</span>
+          </div>
+
+          <h1 class="hero-title">
+            Camuflaje de estrías <span style="color:var(--accent2)">sin tinta</span> con enfoque natural
+          </h1>
+
+          <p class="hero-sub">
+            Una página simple y clara para convertir visitas de Instagram en consultas reales:
+            información ordenada, confianza y un camino directo a WhatsApp.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn primary" id="heroWa" href="#" rel="noopener">Consultar por WhatsApp</a>
+            <a class="btn" href="#servicios">Ver servicios</a>
+            <span class="pill">📍 <span id="cityTxt">San Miguel, Buenos Aires</span></span>
+          </div>
+
+          <div class="hero-metas">
+            <div class="meta">
+              <p class="meta-title">Especialidad</p>
+              <p class="meta-text">Estrías sin tinta</p>
+            </div>
+            <div class="meta">
+              <p class="meta-title">También</p>
+              <p class="meta-text">Micropigmentación labios (PMU)</p>
+            </div>
+            <div class="meta">
+              <p class="meta-title">Objetivo</p>
+              <p class="meta-text">Más turnos / ventas</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: Lead filter -->
+        <aside class="card hero-panel" aria-label="Filtro rápido de consulta">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">Decime qué buscás y te respondo más rápido</h3>
+              <p class="panel-sub">Este mini-filtro mejora la calidad de consultas (menos curiosos, más gente lista).</p>
+            </div>
+            <span class="badge">Sin compromiso</span>
+          </div>
+
+          <form id="leadForm">
+            <div class="lead-grid">
+              <div class="field">
+                <label for="servicio">¿Qué te interesa?</label>
+                <select id="servicio" required>
+                  <option value="" selected disabled>Elegí una opción</option>
+                  <option>Camuflaje de estrías sin tinta</option>
+                  <option>Micropigmentación de labios (PMU)</option>
+                  <option>Tratamientos</option>
+                  <option>Cursos</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="zona">¿De qué zona sos?</label>
+                <select id="zona" required>
+                  <option value="" selected disabled>Elegí tu zona</option>
+                  <option>San Miguel</option>
+                  <option>Bella Vista</option>
+                  <option>Muñiz</option>
+                  <option>José C. Paz</option>
+                  <option>Malvinas Argentinas</option>
+                  <option>Otra zona</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="cuando">¿Cuándo te gustaría?</label>
+                <select id="cuando" required>
+                  <option value="" selected disabled>Elegí una opción</option>
+                  <option>Esta semana</option>
+                  <option>La próxima semana</option>
+                  <option>En el mes</option>
+                  <option>Solo quiero info</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="nombre">Tu nombre</label>
+                <input id="nombre" placeholder="Ej: Sofi" autocomplete="name" required />
+              </div>
+            </div>
+
+            <div class="field" style="margin-top:10px;">
+              <label for="msg">Contame en una línea</label>
+              <textarea id="msg" placeholder="Ej: Quiero saber si mi caso aplica y cómo es el procedimiento."></textarea>
+              <div class="note">Nota: la evaluación final siempre es personalizada y depende del caso.</div>
+            </div>
+
+            <div class="bar">
+              <small>Respuesta por WhatsApp</small>
+              <button class="btn primary" type="submit">Enviar consulta</button>
+            </div>
+          </form>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <section id="servicios" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Servicios principales</h2>
+          <p class="lead">Elegí el servicio y avanzá por el canal más directo: WhatsApp.</p>
+        </div>
+        <a class="link" href="#contacto">Ir a contacto</a>
+      </div>
+
+      <div class="grid3">
+        <article class="tile">
+          <h3>Camuflaje de estrías sin tinta</h3>
+          <p>Enfoque estético natural para mejorar visualmente la apariencia de estrías. Evaluación personalizada.</p>
+          <ul class="list">
+            <li><span class="check"></span><span>Resultados progresivos</span></li>
+            <li><span class="check"></span><span>Proceso cuidado y profesional</span></li>
+            <li><span class="check"></span><span>Atención personalizada</span></li>
+          </ul>
+        </article>
+
+        <article class="tile">
+          <h3>Micropigmentación de labios (PMU)</h3>
+          <p>Definición y armonía del labio con estética prolija y natural. Ideal para realzar tu tono.</p>
+          <ul class="list">
+            <li><span class="check"></span><span>Diseño según tu rostro</span></li>
+            <li><span class="check"></span><span>Acabado elegante</span></li>
+            <li><span class="check"></span><span>Seguimiento post</span></li>
+          </ul>
+        </article>
+
+        <article class="tile">
+          <h3>Tratamientos y cursos</h3>
+          <p>Opciones para cuidado personal y formación. Consultá disponibilidad y modalidad.</p>
+          <ul class="list">
+            <li><span class="check"></span><span>Tratamientos</span></li>
+            <li><span class="check"></span><span>Cursos</span></li>
+            <li><span class="check"></span><span>Info por WhatsApp</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultados" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Resultados (antes / después)</h2>
+          <p class="lead">Acá van tus fotos reales. En esta demo dejo placeholders para que se entienda la idea.</p>
+        </div>
+      </div>
+
+      <div class="gallery" aria-label="Galería de resultados">
+        <div class="ph"></div>
+        <div class="ph"></div>
+        <div class="ph"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Cómo trabajamos</h2>
+          <p class="lead">Un proceso simple que filtra consultas y acelera la respuesta.</p>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <article class="tile">
+          <h3>1) Consulta rápida</h3>
+          <p>Nos contás qué buscás y de qué zona sos. Eso ya ordena el caso.</p>
+        </article>
+        <article class="tile">
+          <h3>2) Evaluación</h3>
+          <p>Se revisa si aplica el tratamiento/servicio y se aclaran dudas clave.</p>
+        </article>
+        <article class="tile">
+          <h3>3) Turno / Próximo paso</h3>
+          <p>Si encaja, se coordina disponibilidad por WhatsApp y listo.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Preguntas frecuentes</h2>
+          <p class="lead">Respuestas cortas para que la gente llegue más decidida.</p>
+        </div>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>¿El camuflaje de estrías es para cualquier caso?</summary>
+          <p>Depende del tipo de estría, zona y características de piel. Por eso se recomienda una evaluación personalizada antes de avanzar.</p>
+        </details>
+        <details>
+          <summary>¿Cómo pido info o un turno?</summary>
+          <p>Directo por WhatsApp. Mientras más datos (zona, qué buscás, cuándo), más rápida y concreta es la respuesta.</p>
+        </details>
+        <details>
+          <summary>¿Hacen cursos?</summary>
+          <p>Sí. Consultá por WhatsApp la modalidad, fechas y cupos disponibles.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Contacto</h2>
+          <p class="lead">La vía más rápida: WhatsApp. Atención en <span id="cityTxt2">San Miguel, Buenos Aires</span>.</p>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <article class="tile">
+          <h3>WhatsApp</h3>
+          <p>Consultas y turnos.</p>
+          <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn primary" id="ctaWa2" href="#" rel="noopener">Abrir WhatsApp</a>
+            <span class="pill">📞 <span id="phoneTxt">11-2517-9258</span></span>
+          </div>
+        </article>
+
+        <article class="tile">
+          <h3>Ubicación</h3>
+          <p><span id="cityTxt3">San Miguel, Buenos Aires</span></p>
+          <ul class="list">
+            <li><span class="check"></span><span>Atención con turno</span></li>
+            <li><span class="check"></span><span>Consulta previa recomendada</span></li>
+          </ul>
+        </article>
+
+        <article class="tile">
+          <h3>Tips para una consulta rápida</h3>
+          <ul class="list">
+            <li><span class="check"></span><span>Servicio que te interesa</span></li>
+            <li><span class="check"></span><span>Zona</span></li>
+            <li><span class="check"></span><span>Cuándo te gustaría</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <b id="footBrand">Piel Sana</b><br>
+          <span id="footTag">Camuflaje de Estrías · PMU · Tratamientos y Cursos</span><br>
+          <span id="footCity">San Miguel, Buenos Aires</span>
+        </div>
+        <div>
+          <span>Creado y diseñado por <a href="https://ciborg347.onrender.com" target="_blank" rel="noopener">Ciborg 347</a></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <div class="wa-float" aria-label="Botón flotante de WhatsApp">
+    <div class="wa-chip" id="waChip">¿Querés consultar? Tocá acá y te respondo por WhatsApp.</div>
+    <a class="wa-btn" id="waFloat" href="#" rel="noopener">
+      <span class="wa-icon" aria-hidden="true"></span>
+      Consultar por WhatsApp
+    </a>
+  </div>
+
+  <script>
+    // Fill dynamic brand info
+    (function init(){
+      const A = window.APP || {};
+      const set = (id, txt) => { const el = document.getElementById(id); if(el) el.textContent = txt; };
+
+      set("brandName", A.BRAND || "Piel Sana");
+      set("brandTag", "Camuflaje de Estrías · PMU");
+      set("cityTxt", A.CITY || "San Miguel, Buenos Aires");
+      set("cityTxt2", A.CITY || "San Miguel, Buenos Aires");
+      set("cityTxt3", A.CITY || "San Miguel, Buenos Aires");
+      set("phoneTxt", A.PHONE || "11-2517-9258");
+      set("footBrand", A.BRAND || "Piel Sana");
+      set("footTag", A.TAGLINE || "Camuflaje de Estrías · PMU · Tratamientos y Cursos");
+      set("footCity", A.CITY || "San Miguel, Buenos Aires");
+
+      const baseMsg = `Hola! Soy ${A.BRAND || "Piel Sana"}. Te escribo desde la web. Quiero hacer una consulta.`;
+      const wa = (text) => {
+        const num = (A.WA_NUMBER || "").replace(/\D/g,"");
+        return `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
+      };
+
+      // Direct WhatsApp CTAs
+      const heroWa = document.getElementById("heroWa");
+      const ctaWa2 = document.getElementById("ctaWa2");
+      const waFloat = document.getElementById("waFloat");
+      [heroWa, ctaWa2, waFloat].forEach(el => {
+        if(!el) return;
+        el.href = wa(baseMsg);
+      });
+
+      // Smooth scroll for internal links
+      document.querySelectorAll('a[href^="#"]').forEach(a=>{
+        a.addEventListener("click", (e)=>{
+          const href = a.getAttribute("href");
+          if(!href || href.length<2) return;
+          const target = document.querySelector(href);
+          if(!target) return;
+          e.preventDefault();
+          target.scrollIntoView({behavior:"smooth", block:"start"});
+          history.replaceState(null, "", href);
+        });
+      });
+
+      // Lead filter -> WhatsApp
+      const form = document.getElementById("leadForm");
+      form?.addEventListener("submit", (e)=>{
+        e.preventDefault();
+        const servicio = document.getElementById("servicio").value || "-";
+        const zona = document.getElementById("zona").value || "-";
+        const cuando = document.getElementById("cuando").value || "-";
+        const nombre = (document.getElementById("nombre").value || "").trim();
+        const msg = (document.getElementById("msg").value || "").trim();
+
+        const text =
+`Hola! Soy ${nombre || "—"}.
+Quiero consultar en ${A.BRAND || "Piel Sana"}.
+
+• Servicio: ${servicio}
+• Zona: ${zona}
+• Cuándo: ${cuando}
+${msg ? `• Comentario: ${msg}` : ""}
+
+¿Me indicás disponibilidad y cómo sería el paso a paso?`;
+
+        window.open(wa(text), "_blank", "noopener");
+      });
+
+      // Keep WA button above footer (safe on small screens)
+      const waNode = document.querySelector(".wa-float");
+      const footer = document.querySelector("footer");
+      if(waNode && footer){
+        const adjust = ()=>{
+          const rect = footer.getBoundingClientRect();
+          const overlap = window.innerHeight - rect.top; // positive if footer is entering viewport
+          const base = 16;
+          const extra = Math.max(0, overlap + 8);
+          waNode.style.bottom = (base + extra) + "px";
+        };
+        adjust();
+        window.addEventListener("scroll", adjust, {passive:true});
+        window.addEventListener("resize", adjust);
+      }
+    })();
+  </script>
+</body>
+</html>
